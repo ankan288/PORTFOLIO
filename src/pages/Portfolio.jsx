@@ -85,8 +85,16 @@ export default function Portfolio() {
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const [notice, setNotice] = useState(null);
+  useEffect(() => {
+    if (!notice?.ok) return;
+    const timer = setTimeout(() => setNotice(null), 5000);
+    return () => clearTimeout(timer);
+  }, [notice]);
+
   const handleFormSubmit = async (e) => {
     e.preventDefault();
+    setNotice(null);
     setIsSubmitting(true);
     const form = e.target;
     const formData = new FormData(form);
@@ -100,13 +108,13 @@ export default function Portfolio() {
         body: formData
       });
       if (res.ok) {
-        alert("Message sent successfully! (Note: If this is your first test, please check your email ankanghosh156@gmail.com to activate FormSubmit)");
+        setNotice({ ok: true, text: "Message sent. Thank you!" });
         form.reset();
       } else {
-        alert("Something went wrong. Please try again.");
+        setNotice({ ok: false, text: "Could not send your message. Your draft is still here. Please retry." });
       }
     } catch (err) {
-      alert("Something went wrong. Please try again.");
+      setNotice({ ok: false, text: "Could not send your message. Your draft is still here. Please retry." });
     } finally {
       setIsSubmitting(false);
     }
@@ -498,6 +506,10 @@ export default function Portfolio() {
                     >
                       {isSubmitting ? 'Sending...' : 'Send Message'} <Send size={16} />
                     </motion.button>
+                    {notice && <div role={notice.ok ? 'status' : 'alert'} style={{
+                      padding: '1rem', borderRadius: 12, background: '#151925',
+                      color: notice.ok ? '#86efac' : '#fda4af'
+                    }}>{notice.text}</div>}
                   </form>
                 </GlassSurface>
               </motion.div>
