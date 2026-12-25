@@ -924,3 +924,15 @@ html { scrollbar-gutter: stable; }
   input:not([type="checkbox"]):not([type="radio"]), textarea, select { font-size: 16px; }
   main { min-width: 0; overflow-wrap: anywhere; }
 }
+
+@media (max-width: 520px) {
+  #contact { overflow-x: clip; padding-inline: 1rem; }
+  #contact form.card { padding: 1rem !important; min-width: 0; }
+  #contact form.card > div:first-of-type { grid-template-columns: minmax(0, 1fr) !important; }
+  #contact .input-field { min-width: 0; }
+  .dock-outer .dock-panel { gap: 4px; padding-inline: 5px; align-items: center; padding-bottom: 0; }
+  .dock-panel .dock-item {
+    width: min(44px, calc((100vw - 52px) / 7)) !important;
+    height: 44px !important;
+  }
+}
