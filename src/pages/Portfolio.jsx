@@ -281,7 +281,7 @@ export default function Portfolio() {
                         "https://images.unsplash.com/photo-1452626212852-811d58933cae?q=80&w=500&fm=webp"
                       ].map((src, i) => (
                         <img 
-                          key={i} loading="lazy" decoding="async" 
+                          key={i} loading="lazy" decoding="async"
                           src={src} 
                           alt={`card-${i + 1}`} 
                           style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
